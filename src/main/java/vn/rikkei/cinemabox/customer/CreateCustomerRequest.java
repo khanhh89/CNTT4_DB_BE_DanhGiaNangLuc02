@@ -5,17 +5,21 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-public record CreateCustomerRequest( @NotBlank(message = "Ho ten khong duoc de trong")
-                                     @Size(max = 100, message = "Ho ten toi da 100 ki tu")
-                                     String fullName,
-                                     @NotBlank(message = "email khong duoc de trong")
-                                     @Email(message = "Email khong dung dinh dang")
-                                     @Size(max = 150, message = "Email khong duoc qua 100 ki tu")
-                                     String email,
-                                     @Pattern(regexp = "0[0-9]{9}$", message = "So dien thoai 10 chu so bat dau tu chu so 0")
-                                     String phone,
-                                     @Pattern(regexp = "^(STANDARD|GOLD)$", message = "Loai khach hang phai la STANDARD hoac GOLD")
-                                     String member_level) {
+/** Dữ liệu đầu vào khi tạo khách hàng mới. */
+public record CreateCustomerRequest(
+        @NotBlank(message = "Họ tên không được để trống")
+        @Size(max = 100, message = "Họ tên tối đa 100 ký tự")
+        String fullName,
 
+        @NotBlank(message = "Email không được để trống")
+        @Email(message = "Email không đúng định dạng")
+        @Size(max = 150, message = "Email tối đa 150 ký tự")
+        String email,
+
+        @Pattern(regexp = "^0[0-9]{9}$", message = "Số điện thoại phải gồm đúng 10 chữ số, bắt đầu bằng 0")
+        String phone,
+
+        @Pattern(regexp = "^(STANDARD|GOLD)$", message = "Hạng thành viên chỉ nhận STANDARD hoặc GOLD")
+        String memberLevel
+) {
 }
-

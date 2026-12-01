@@ -7,9 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-
 import java.time.LocalDateTime;
 
 @Entity
@@ -58,8 +55,4 @@ public class Customer {
     public void setMemberLevel(String memberLevel) { this.memberLevel = memberLevel; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-
-    public void setName(@NotBlank(message = "Ho ten khong duoc de trong") @Size(max = 100, message = "Ho ten toi da 100 ki tu") String s) {
-
-    }
 }
